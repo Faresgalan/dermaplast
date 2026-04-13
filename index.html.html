@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de precios Dermaplast</title>
+  <style>
+    :root{
+      --bg1:#fff8fc;
+      --bg2:#f6eff8;
+      --card:#ffffff;
+      --text:#2f2330;
+      --muted:#6f6271;
+      --line:#eadfea;
+      --accent:#c06cb8;
+      --accent2:#8a63d2;
+      --soft:#fbf3fb;
+      --soft2:#f4ecff;
+      --shadow:0 16px 40px rgba(119, 77, 118, .12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(192,108,184,.18), transparent 25%),
+        radial-gradient(circle at bottom right, rgba(138,99,210,.12), transparent 28%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+    .wrap{max-width:1300px;margin:0 auto;padding:24px 16px 60px}
+    .hero{
+      background:linear-gradient(135deg, rgba(255,255,255,.95), rgba(250,240,252,.95));
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:26px 24px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+    }
+    .hero h1{margin:0;font-size:clamp(2rem, 4vw, 3.3rem);line-height:1.05;letter-spacing:-0.02em}
+    .topbar{display:grid;grid-template-columns:1.25fr .8fr;gap:14px;margin:18px 0}
+    .panel{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:14px;
+      box-shadow:var(--shadow);
+    }
+    .panel label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:8px;font-weight:700}
+    input, select{
+      width:100%;
+      border:1px solid #dfd2e3;
+      border-radius:16px;
+      padding:13px 14px;
+      font-size:1rem;
+      color:var(--text);
+      background:#fff;
+      outline:none;
+    }
+    input:focus, select:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(192,108,184,.12)}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:18px}
+    .stat{
+      background:linear-gradient(180deg, #fff, #fcf7fd);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+    .stat small{display:block;color:var(--muted);margin-bottom:8px;font-weight:700}
+    .stat strong{font-size:1.6rem}
+    .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+    .tab{
+      appearance:none;border:none;cursor:pointer;padding:11px 16px;border-radius:999px;
+      font-weight:800;background:#fff;border:1px solid var(--line);color:#644c63;
+      box-shadow:var(--shadow);transition:.2s ease;
+    }
+    .tab:hover{transform:translateY(-1px)}
+    .tab.active{background:linear-gradient(135deg, var(--accent), var(--accent2));color:#fff;border-color:transparent}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .category{
+      background:rgba(255,255,255,.75);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(6px);
+    }
+    .category-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+    .category-title{margin:0;font-size:1.35rem}
+    .badge{
+      background:linear-gradient(135deg, var(--soft), var(--soft2));
+      border:1px solid #eadcf5;
+      color:#6b4a82;
+      border-radius:999px;
+      padding:8px 12px;
+      font-size:.82rem;
+      font-weight:800;
+      white-space:nowrap;
+    }
+    .cards{display:grid;gap:12px}
+    .item{
+      background:linear-gradient(180deg, #fff, #fefbff);
+      border:1px solid #eee2ef;
+      border-radius:22px;
+      padding:16px;
+      transition:.18s ease;
+    }
+    .item:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(119,77,118,.08)}
+    .service{font-size:1.05rem;font-weight:800;margin-bottom:10px}
+    .prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+    .price-box{background:var(--soft);border:1px solid #eddcf0;border-radius:18px;padding:12px}
+    .price-box.discount{background:#f5efff;border-color:#e3d8ff}
+    .price-label{
+      display:block;font-size:.78rem;color:var(--muted);font-weight:700;
+      margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em
+    }
+    .price{font-size:1.2rem;font-weight:900;color:#5a2f61}
+    .note{color:var(--muted);line-height:1.45;font-size:.95rem}
+    .empty{
+      display:none;background:#fff;border:1px dashed #d7c3da;border-radius:22px;
+      padding:28px;text-align:center;color:var(--muted);margin-top:14px
+    }
+    @media (max-width:980px){.grid{grid-template-columns:1fr}.topbar{grid-template-columns:1fr}}
+    @media (max-width:580px){.prices{grid-template-columns:1fr}.category-header{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Catálogo de precios</h1>
+    </section>
+
+    <section class="topbar">
+      <div class="panel">
+        <label for="search">Buscar servicio</label>
+        <input id="search" type="text" placeholder="Ejemplo: PRP, peeling, RF, láser..." />
+      </div>
+      <div class="panel">
+        <label for="viewMode">Ordenar servicios</label>
+        <select id="viewMode">
+          <option value="default">Orden original</option>
+          <option value="asc">Precio regular: menor a mayor</option>
+          <option value="desc">Precio regular: mayor a menor</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <small>Categorías</small>
+        <strong id="totalCategories">0</strong>
+      </div>
+      <div class="stat">
+        <small>Servicios visibles</small>
+        <strong id="totalServices">0</strong>
+      </div>
+    </section>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="catalog"></div>
+    <div class="empty" id="emptyState">No se encontraron servicios con ese término.</div>
+  </div>
+
+  <script>
+    const data = [
+      {
+        id: "consultas",
+        title: "Consultas",
+        items: [
+          { service: "Consulta integrativa", regular: "$100", discount: "", note: "", value: 100 },
+          { service: "Consulta de pelo con tricología", regular: "$100", discount: "", note: "", value: 100 },
+          { service: "Consulta dermatológica", regular: "$50", discount: "", note: "Santa Ana", value: 50 },
+          { service: "Consulta dermatológica", regular: "$40", discount: "", note: "Sonsonate", value: 40 },
+          { service: "Consulta por videollamada", regular: "$100", discount: "", note: "", value: 100 }
+        ]
+      },
+      {
+        id: "crioterapia",
+        title: "Crioterapia",
+        items: [
+          { service: "Crioterapia", regular: "$150", discount: "", note: "Hasta 5 lesiones", value: 150 },
+          { service: "Crioterapia", regular: "$200", discount: "", note: "De 6 a 10 lesiones", value: 200 },
+          { service: "Crioterapia", regular: "$300", discount: "", note: "Más de 10 lesiones", value: 300 }
+        ]
+      },
+      {
+        id: "acrocordones",
+        title: "Acrocordones",
+        items: [
+          { service: "Acrocordones", regular: "$125", discount: "", note: "Menos de 10", value: 125 },
+          { service: "Acrocordones", regular: "$200", discount: "", note: "15 a 20", value: 200 },
+          { service: "Acrocordones", regular: "$300", discount: "", note: "Más de 20", value: 300 }
+        ]
+      },
+      {
+        id: "infiltraciones",
+        title: "Infiltraciones con esteroide",
+        items: [
+          { service: "Infiltración con esteroide", regular: "$25", discount: "", note: "1 punto", value: 25 },
+          { service: "Infiltración con esteroide", regular: "$35", discount: "", note: "1 pústula", value: 35 },
+          { service: "Infiltración con esteroide", regular: "$50", discount: "", note: "2 a 3", value: 50 },
+          { service: "Infiltración con esteroide", regular: "$75", discount: "", note: "4 a 5", value: 75 },
+          { service: "Infiltración con esteroide en área amplia", regular: "$100 a $150", discount: "", note: "Ejemplo: queloides / pecho", value: 125 }
+        ]
+      },
+      {
+        id: "peelings",
+        title: "Peelings",
+        items: [
+          { service: "Peeling sin micro", regular: "$35", discount: "", note: "", value: 35 },
+          { service: "Peeling especializado", regular: "$90", discount: "", note: "", value: 90 },
+          { service: "Peeling íntimo", regular: "$75", discount: "", note: "", value: 75 },
+          { service: "Peeling enzimático", regular: "$75", discount: "", note: "", value: 75 },
+          { service: "Peeling manchas yellow", regular: "$60", discount: "", note: "", value: 60 },
+          { service: "Vitamina C", regular: "$100", discount: "", note: "", value: 100 },
+          { service: "Cosmelan", regular: "$500", discount: "", note: "", value: 500 }
+        ]
+      },
+      {
+        id: "biopsias",
+        title: "Biopsias",
+        items: [
+          { service: "Biopsia", regular: "$125", discount: "", note: "Menos de 1 cm", value: 125 },
+          { service: "Biopsia", regular: "$150", discount: "", note: "De 2 a 3 cm", value: 150 },
+          { service: "Biopsia", regular: "$200", discount: "", note: "De 4 a 5 cm", value: 200 },
+          { service: "Biopsia grande", regular: "$300", discount: "", note: "Consultar", value: 300 }
+        ]
+      },
+      {
+        id: "lunares",
+        title: "Lunares / extirpación completa",
+        items: [
+          { service: "Lunares / extirpación completa", regular: "$200", discount: "", note: "Menor de 2 mm", value: 200 },
+          { service: "Lunares / extirpación completa", regular: "$300", discount: "", note: "De 2 a 4 mm", value: 300 },
+          { service: "Lunares / extirpación completa", regular: "$400", discount: "", note: "De 4 a 6 mm", value: 400 },
+          { service: "Lunares / extirpación completa", regular: "Consultar", discount: "", note: "Más de 6 mm", value: 0 }
+        ]
+      },
+      {
+        id: "especiales",
+        title: "Tratamientos especiales",
+        items: [
+          { service: "SINAKNE", regular: "$500", discount: "", note: "Programa", value: 500 },
+          { service: "Porcelana / Porcelain", regular: "$1000", discount: "", note: "", value: 1000 },
+          { service: "Acne TX", regular: "$750", discount: "", note: "", value: 750 },
+          { service: "Scar Repair", regular: "$750", discount: "", note: "Grado 1", value: 750 },
+          { service: "Scar Repair", regular: "$1500", discount: "", note: "Grado 2", value: 1500 },
+          { service: "Scar Repair", regular: "$2000", discount: "", note: "Grado 3", value: 2000 }
+        ]
+      },
+      {
+        id: "rfprp",
+        title: "Dermapen, RF, PRP y otros",
+        items: [
+          { service: "Dermapen", regular: "$250", discount: "$150", note: "Precio con descuento para clientes frecuentes o de clínica", value: 250 },
+          { service: "RF por zona", regular: "$500", discount: "$350", note: "Precio con descuento", value: 500 },
+          { service: "Plasma rico en plaquetas (PRP)", regular: "$250", discount: "$200", note: "Precio con descuento", value: 250 },
+          { service: "Wonder", regular: "$800", discount: "$400", note: "Precio con descuento", value: 800 },
+          { service: "Slim", regular: "$600", discount: "$300", note: "Precio con descuento", value: 600 },
+          { service: "Photoage", regular: "$350", discount: "$250", note: "Precio con descuento", value: 350 },
+          { service: "Photoage + ALA", regular: "$500", discount: "$350", note: "Precio con descuento", value: 500 },
+          { service: "RF cara", regular: "$500", discount: "", note: "", value: 500 },
+          { service: "RF cuello", regular: "$500", discount: "", note: "", value: 500 },
+          { service: "RF dorso/manos", regular: "$500", discount: "", note: "", value: 500 },
+          { service: "Combo RF cara + cuello + dorso/manos", regular: "$1000", discount: "", note: "Las 3 zonas juntas", value: 1000 }
+        ]
+      },
+      {
+        id: "laser",
+        title: "Láser CO2 y combos",
+        items: [
+          { service: "Láser CO2 cara cicatrices", regular: "$600", discount: "$400", note: "", value: 600 },
+          { service: "PRP + Láser CO2 + peeling", regular: "$940", discount: "$470", note: "PRP $250 + Láser CO2 $600 + Peeling $90", value: 940 },
+          { service: "PRP + RF + peeling íntimo", regular: "$825", discount: "$412", note: "PRP $250 + RF $500 + Peeling íntimo $75", value: 825 },
+          { service: "Láser CO2 fraccionado + máscara + cicatrices", regular: "$1650", discount: "$1400", note: "", value: 1650 }
+        ]
+      }
+    ];
+
+    const tabs = document.getElementById("tabs");
+    const catalog = document.getElementById("catalog");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("search");
+    const viewMode = document.getElementById("viewMode");
+    const totalCategoriesEl = document.getElementById("totalCategories");
+    const totalServicesEl = document.getElementById("totalServices");
+
+    let currentTab = "todos";
+
+    function renderTabs(){
+      tabs.innerHTML = "";
+      const all = document.createElement("button");
+      all.className = "tab active";
+      all.dataset.id = "todos";
+      all.textContent = "Todos";
+      all.onclick = () => {
+        currentTab = "todos";
+        updateActiveTab();
+        renderCatalog();
+      };
+      tabs.appendChild(all);
+
+      data.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab";
+        btn.dataset.id = cat.id;
+        btn.textContent = cat.title;
+        btn.onclick = () => {
+          currentTab = cat.id;
+          updateActiveTab();
+          renderCatalog();
+        };
+        tabs.appendChild(btn);
+      });
+    }
+
+    function updateActiveTab(){
+      document.querySelectorAll(".tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.id === currentTab);
+      });
+    }
+
+    function filterItems(items){
+      const query = searchInput.value.trim().toLowerCase();
+      let list = items.filter(item => {
+        const text = `${item.service} ${item.regular} ${item.discount} ${item.note}`.toLowerCase();
+        return !query || text.includes(query);
+      });
+
+      if(viewMode.value === "asc"){
+        list = [...list].sort((a,b) => a.value - b.value);
+      } else if(viewMode.value === "desc"){
+        list = [...list].sort((a,b) => b.value - a.value);
+      }
+
+      return list;
+    }
+
+    function renderCatalog(){
+      catalog.innerHTML = "";
+      const categories = currentTab === "todos" ? data : data.filter(c => c.id === currentTab);
+      let visibleServices = 0;
+
+      categories.forEach(category => {
+        const items = filterItems(category.items);
+        if(!items.length) return;
+
+        visibleServices += items.length;
+
+        const section = document.createElement("section");
+        section.className = "category";
+
+        section.innerHTML = `
+          <div class="category-header">
+            <h2 class="category-title">${category.title}</h2>
+            <span class="badge">${items.length} servicio(s)</span>
+          </div>
+          <div class="cards">
+            ${items.map(item => `
+              <article class="item">
+                <div class="service">${item.service}</div>
+                <div class="prices">
+                  <div class="price-box">
+                    <span class="price-label">Precio regular</span>
+                    <span class="price">${item.regular || "—"}</span>
+                  </div>
+                  <div class="price-box discount">
+                    <span class="price-label">Precio con descuento</span>
+                    <span class="price">${item.discount || "—"}</span>
+                  </div>
+                </div>
+                <div class="note">${item.note || ""}</div>
+              </article>
+            `).join("")}
+          </div>
+        `;
+
+        catalog.appendChild(section);
+      });
+
+      totalCategoriesEl.textContent = data.length;
+      totalServicesEl.textContent = visibleServices;
+      emptyState.style.display = visibleServices ? "none" : "block";
+    }
+
+    renderTabs();
+    renderCatalog();
+
+    [searchInput, viewMode].forEach(el => {
+      el.addEventListener("input", renderCatalog);
+      el.addEventListener("change", renderCatalog);
+    });
+  </script>
+</body>
+</html>
